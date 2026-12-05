@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "engine": "Spark",
+      "mode": "spark-local",
+      "seconds": 4.743,
+      "rows": 726
+    },
+    {
+      "engine": "MapReduce",
+      "mode": "hadoop-streaming",
+      "seconds": 6.477,
+      "rows": 726
+    }
+  ],
+  "identical_output": true,
+  "task": "jumlah kejadian per jenis per bulan"
+}

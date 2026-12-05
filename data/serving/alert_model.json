@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "RandomForestClassifier (Spark MLlib, 100 trees, maxDepth 8, class weight)",
+  "n_train": 7076,
+  "n_test": 1669,
+  "accuracy": 0.579388855602157,
+  "f1_weighted": 0.6263398660891483,
+  "class_counts": {
+    "Orange": 1108,
+    "Green": 7183,
+    "Red": 454
+  },
+  "recall_Green": 0.6693607641440118,
+  "recall_Orange": 0.215962441314554,
+  "recall_Red": 0.10526315789473684,
+  "feature_importance": {
+    "Jenis bencana": 0.0492194788552868,
+    "Posisi x": 0.14577682329387642,
+    "Posisi y": 0.1609217245653349,
+    "Posisi z": 0.17071573023230446,
+    "Bulan": 0.15596073723383205,
+    "Severity (log)": 0.17368831731199003,
+    "Ada severity": 0.0,
+    "Durasi (log)": 0.14371718850737542
+  }
+}

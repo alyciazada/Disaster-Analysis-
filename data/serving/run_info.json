@@ -1,0 +1,76 @@
+{
+  "data_mode": "demo",
+  "n_events": 8745,
+  "hist_start": "2016-01-01",
+  "hist_end": "2026-11-30",
+  "forecast_from": "2026-12",
+  "forecast_to": "2027-05",
+  "generated_at": "2026-12-05T15:37:10+00:00",
+  "storage": "HDFS",
+  "clustering": {
+    "algorithm": "HDBSCAN (scikit-learn), metric haversine",
+    "base_min_cluster_size": 20,
+    "per_type": [
+      {
+        "event_type": "EQ",
+        "n": 4682,
+        "min_cluster_size": 20,
+        "n_clusters": 8,
+        "noise_ratio": 0.07090986757795814,
+        "silhouette": 0.8686022653144582,
+        "fit_sample": 4682
+      },
+      {
+        "event_type": "TC",
+        "n": 703,
+        "min_cluster_size": 20,
+        "n_clusters": 5,
+        "noise_ratio": 0.06827880512091039,
+        "silhouette": 0.8441169976242952,
+        "fit_sample": 703
+      },
+      {
+        "event_type": "FL",
+        "n": 1939,
+        "min_cluster_size": 20,
+        "n_clusters": 5,
+        "noise_ratio": 0.08096957194430118,
+        "silhouette": 0.8034945348688585,
+        "fit_sample": 1939
+      },
+      {
+        "event_type": "VO",
+        "n": 282,
+        "min_cluster_size": 20,
+        "n_clusters": 5,
+        "noise_ratio": 0.08156028368794327,
+        "silhouette": 0.8945600496279971,
+        "fit_sample": 282
+      },
+      {
+        "event_type": "DR",
+        "n": 179,
+        "min_cluster_size": 17,
+        "n_clusters": 4,
+        "noise_ratio": 0.0670391061452514,
+        "silhouette": 0.8133543444257635,
+        "fit_sample": 179
+      },
+      {
+        "event_type": "WF",
+        "n": 960,
+        "min_cluster_size": 20,
+        "n_clusters": 5,
+        "noise_ratio": 0.078125,
+        "silhouette": 0.8378310579851426,
+        "fit_sample": 960
+      }
+    ]
+  },
+  "timings_sec": {
+    "clustering": 12.6,
+    "alert_model": 14.0,
+    "forecast": 46.8,
+    "total_analytics": 85.5
+  }
+}

@@ -1,0 +1,19 @@
+# data mentah & antara (besar, bisa dibuat ulang)
+data/raw/
+data/raw_demo/
+data/processed/
+data/warehouse/
+data/metastore_db/
+data/serving/mapreduce_counts.tsv
+derby.log
+metastore_db/
+spark-warehouse/
+# data/serving/ SENGAJA tidak di-ignore: dipakai dashboard di Streamlit Cloud
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+.DS_Store

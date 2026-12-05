@@ -1,0 +1,4 @@
+# Dependensi PIPELINE (Spark, MLlib, HDBSCAN). Butuh Java 17+.
+-r requirements.txt
+pyspark==4.0.1
+scikit-learn>=1.5,<1.8

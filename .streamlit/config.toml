@@ -1,0 +1,16 @@
+# Tema mengikuti palet PPT (krem, oranye, cokelat tua)
+[theme]
+base = "light"
+primaryColor = "#F05A28"
+backgroundColor = "#FFF2EA"
+secondaryBackgroundColor = "#FFDFCB"
+textColor = "#4D2112"
+font = "sans serif"
+
+[server]
+headless = true
+# melayani dashboard/static/ (file peta dunia untuk Plotly) di /app/static/
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
