@@ -49,14 +49,14 @@ cd disaster-analytics
 ## 1. Ambil data GDACS di laptop
 
 Script `ingestion/gdacs_client.py` hanya butuh Python bawaan (tanpa install library).
-Ia menarik data per jenis bencana dan per bulan, 2016-01-01 sampai 2026-11-30.
+Ia menarik data per jenis bencana dan per bulan untuk **5 tahun terakhir**: 2021-12-01 sampai 2026-11-30 (60 bulan).
 
 ```bash
 python ingestion/gdacs_client.py
 ```
 
-- Waktu: kira-kira **15–40 menit** (ada jeda kecil antar-request supaya sopan ke server GDACS).
-- Hasil: `data/raw/gdacs_EQ_20160101_20261130.json`, `..._TC_...`, `..._FL_...`, `..._VO_...`,
+- Waktu: kira-kira **7–20 menit** (ada jeda kecil antar-request supaya sopan ke server GDACS).
+- Hasil: `data/raw/gdacs_EQ_20211201_20261130.json`, `..._TC_...`, `..._FL_...`, `..._VO_...`,
   `..._DR_...`, `..._WF_...` dan `data/raw/fetch_summary.csv` (jumlah event per bulan, untuk cek cepat).
 - Kalau terputus di tengah jalan, jalankan ulang saja. Bisa juga per jenis:
   `python ingestion/gdacs_client.py --types EQ TC`
@@ -316,6 +316,9 @@ sampel dan sisanya diberi label tetangga terdekat.
 - Evaluasi: backtest 12 bulan terakhir (Des 2025 – Nov 2026), dibandingkan baseline
   *naive musiman* (nilai bulan yang sama tahun lalu). Metrik MAE & RMSE ada di tab Forecast.
 - Rentang kesalahan: prediksi ± 1,96 × RMSE backtest (dipotong di 0).
+- Catatan histori 5 tahun (60 bulan): karena fitur memakai lag 12 bulan, 12 bulan pertama hanya
+  dipakai sebagai lag. Model final belajar dari 48 bulan × 6 jenis; model backtest dari 36 bulan × 6 jenis.
+  Rentang tahun bisa diubah lewat `HIST_START` di `.env` (dan `--start` saat menarik data).
 
 ---
 
@@ -326,6 +329,7 @@ sampel dan sisanya diberi label tetangga terdekat.
 | `port is already allocated` (8501/9870/27017) | tutup aplikasi lain yang memakai port itu, atau ubah port kiri di `docker-compose.yml`, misal `"8502:8501"` |
 | Pipeline mati / `OutOfMemoryError` | naikkan RAM Docker Desktop; atau `SPARK_DRIVER_MEMORY=2g docker compose run --rm pipeline` |
 | `Tidak ada file data/raw/gdacs_*.json` | jalankan dulu `python ingestion/gdacs_client.py` (bagian 1) |
+| `Name node is in safe mode` | tunggu 30 detik lalu jalankan ulang; `run_pipeline.sh` sudah menunggu otomatis (`hdfs dfsadmin -safemode wait`) |
 | `menunggu HDFS siap...` terus | `docker compose logs namenode`; coba `docker compose restart namenode datanode` |
 | `run_pipeline.sh: $'\r': command not found` (Windows) | file berubah ke format CRLF. Jalankan `git config --global core.autocrlf input`, lalu clone/ekstrak ulang |
 | Log Spark menampilkan `FileNotFoundException ... gdacs_*.json` di awal ETL | normal (Spark mengecek folder metadata), selama baris `[ETL] baris mentah ...` muncul |

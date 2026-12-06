@@ -1,1 +1,1 @@
-{"engine": "MapReduce", "mode": "hadoop-streaming", "seconds": 6.477, "rows": 726}
+{"engine": "MapReduce", "mode": "hadoop-streaming", "seconds": 9.127, "rows": 343}

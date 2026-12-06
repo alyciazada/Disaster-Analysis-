@@ -28,7 +28,7 @@ SERVING_DIR.mkdir(parents=True, exist_ok=True)
 MONGO_URI = os.getenv("MONGO_URI", "")
 MONGO_DB = os.getenv("MONGO_DB", "disaster_analytics")
 
-HIST_START = os.getenv("HIST_START", "2016-01-01")
+HIST_START = os.getenv("HIST_START", "2021-12-01")
 HIST_END = os.getenv("HIST_END", "2026-11-30")
 FORECAST_HORIZON = int(os.getenv("FORECAST_HORIZON", "6"))   # Des 2026 - Mei 2027
 

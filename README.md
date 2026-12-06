@@ -18,14 +18,14 @@ Analytics (HDBSCAN, MLlib) → MongoDB → Dashboard Streamlit**. Semuanya dijal
 
 **Yang di-forecast:** jumlah event per bulan untuk tiap jenis bencana, selama 6 bulan ke depan
 (Desember 2026 sampai Mei 2027). Yang diprediksi adalah frekuensi kejadian, bukan bencana tertentu.
-Data histori: 1 Januari 2016 sampai 30 November 2026.
+Data histori: 5 tahun terakhir, 1 Desember 2021 sampai 30 November 2026 (60 bulan).
 
 ---
 
 ## ⚡ Mulai cepat (Docker)
 
 ```bash
-# 1. ambil data asli GDACS (di laptop, butuh internet), sekitar 15–40 menit
+# 1. ambil data asli GDACS (di laptop, butuh internet), sekitar 7–20 menit
 python ingestion/gdacs_client.py
 
 # 2. nyalakan HDFS, MongoDB, dan dashboard

@@ -1,7 +1,9 @@
+
 # Disaster Analytics - seluruh stack
-#   docker compose up -d --build                     -> HDFS, MongoDB, dashboard
-#   docker compose run --rm pipeline                 -> jalankan pipeline (data asli di data/raw)
-#   docker compose run --rm pipeline --demo          -> jalankan pipeline dengan data DEMO
+# docker compose up -d --build
+# docker compose run --rm pipeline
+# docker compose run --rm pipeline --demo
+
 name: disaster-analytics
 
 services:
@@ -13,21 +15,22 @@ services:
     environment:
       ENSURE_NAMENODE_DIR: "/tmp/hadoop-hadoop/dfs/name"
     ports:
-      - "9870:9870"        # Web UI HDFS: http://localhost:9870
+      - "9870:9870"
 
   datanode:
     image: apache/hadoop:3.4.1
     hostname: datanode
     command: ["hdfs", "datanode"]
     env_file: docker/hadoop.env
-    depends_on: [namenode]
+    depends_on:
+      - namenode
 
   mongo:
     image: mongo:7
-    ports:
-      - "27017:27017"
     volumes:
       - mongo_data:/data/db
+    ports:
+      - "127.0.0.1:27018:27017"
 
   pipeline:
     build: .
@@ -40,8 +43,11 @@ services:
       SPARK_DRIVER_MEMORY: ${SPARK_DRIVER_MEMORY:-3g}
     volumes:
       - ./data:/app/data
-    depends_on: [namenode, datanode, mongo]
-    profiles: ["pipeline"]   # tidak ikut `up`, dijalankan dengan `docker compose run`
+    depends_on:
+      - namenode
+      - datanode
+      - mongo
+    profiles: ["pipeline"]
 
   dashboard:
     build: .
@@ -51,8 +57,9 @@ services:
     volumes:
       - ./data:/app/data
     ports:
-      - "8501:8501"        # Dashboard: http://localhost:8501
-    depends_on: [mongo]
+      - "8501:8501"
+    depends_on:
+      - mongo
 
 volumes:
   mongo_data:

@@ -12,7 +12,7 @@ import pandas as pd
 from pyspark.sql import functions as F
 
 from pipeline import alert_classifier, clustering, config, forecast
-from pipeline.spark_session import get_spark
+from pipeline.spark_session import drop_table_clean, get_spark
 
 OUT = config.SERVING_DIR
 
@@ -64,7 +64,7 @@ def run():
     ev_cl = ev.join(cl_sdf, ["event_type", "event_id"], "left").fillna({"cluster_id": -1})
     ev_cl.write.mode("overwrite").parquet(f"{config.PROCESSED_PATH}/events_clustered")
     spark.sql("CREATE DATABASE IF NOT EXISTS disaster")
-    spark.sql("DROP TABLE IF EXISTS disaster.dw_event_clustered")
+    drop_table_clean(spark, "disaster", "dw_event_clustered")
     spark.read.parquet(f"{config.PROCESSED_PATH}/events_clustered") \
         .write.mode("overwrite").saveAsTable("disaster.dw_event_clustered")
     t_cluster = time.time() - t0

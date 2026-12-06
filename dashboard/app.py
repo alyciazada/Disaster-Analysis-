@@ -282,7 +282,7 @@ with tab4:
                 f'rentang = prediksi ± 1,96 × RMSE backtest.</div>', unsafe_allow_html=True)
     st.write("")
     t_sel = st.radio("Jenis bencana", [t for t in T.TYPE_ORDER if t in sel_types], horizontal=True, key="fc_type")
-    months_back = st.slider("Tampilkan histori (bulan terakhir)", 12, 130, 48, step=6)
+    months_back = st.slider("Tampilkan histori (bulan terakhir)", 12, 60, 36, step=6)
     col = T.TYPE_COLORS[t_sel]
     g = fc[fc["jenis"] == t_sel]
     hist = g[g["kind"] == "histori"].sort_values("date").tail(months_back)

@@ -6,7 +6,7 @@ import re
 import time
 
 from pipeline import config
-from pipeline.spark_session import get_spark
+from pipeline.spark_session import drop_table_clean, get_spark
 
 HQL = config.ROOT / "hive" / "dw_tables.hql"
 
@@ -22,7 +22,11 @@ def run():
     spark = get_spark("gdacs-hive")
     for i, stmt in enumerate(statements(HQL.read_text(encoding="utf-8")), 1):
         print(f"[HIVE] ({i}) {stmt.splitlines()[0][:90]}")
-        spark.sql(stmt)
+        m = re.match(r"DROP TABLE IF EXISTS (\w+)\.(\w+)$", stmt, re.I)
+        if m:                      # drop + bersihkan folder sisa di warehouse
+            drop_table_clean(spark, m.group(1), m.group(2))
+        else:
+            spark.sql(stmt)
 
     print("[HIVE] tabel di database 'disaster':")
     spark.sql("SHOW TABLES IN disaster").show(truncate=False)

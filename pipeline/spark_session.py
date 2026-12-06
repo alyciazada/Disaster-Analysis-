@@ -26,3 +26,15 @@ def get_spark(app_name: str, hive: bool = True) -> SparkSession:
     spark = b.getOrCreate()
     spark.sparkContext.setLogLevel("WARN")
     return spark
+
+
+def drop_table_clean(spark: SparkSession, db: str, table: str) -> None:
+    """DROP TABLE + hapus folder sisa di warehouse.
+    Mencegah error LOCATION_ALREADY_EXISTS jika metastore & isi HDFS tidak sinkron
+    (misal metastore_db dihapus tetapi HDFS masih menyimpan tabel lama, atau sebaliknya)."""
+    spark.sql(f"DROP TABLE IF EXISTS {db}.{table}")
+    jvm = spark.sparkContext._jvm
+    path = jvm.org.apache.hadoop.fs.Path(f"{config.WAREHOUSE_PATH}/{db}.db/{table}")
+    fs = path.getFileSystem(spark.sparkContext._jsc.hadoopConfiguration())
+    if fs.exists(path):
+        fs.delete(path, True)

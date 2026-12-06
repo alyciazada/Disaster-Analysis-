@@ -31,7 +31,7 @@ done
 [[ -f .env ]] && set -a && source .env && set +a
 export DATA_MODE="${DATA_MODE:-real}"
 export DATA_DIR="${DATA_DIR:-$PWD/data}"
-export HIST_START="${HIST_START:-2016-01-01}"
+export HIST_START="${HIST_START:-2021-12-01}"
 export HIST_END="${HIST_END:-2026-11-30}"
 export USE_HDFS="${USE_HDFS:-0}"
 export HDFS_URI="${HDFS_URI:-hdfs://namenode:8020}"
@@ -67,6 +67,8 @@ if [[ "$USE_HDFS" == "1" ]]; then
     hdfs dfs -ls / >/dev/null 2>&1 && break
     echo "  menunggu HDFS siap... ($i)"; sleep 3
   done
+  # setelah container dinyalakan ulang, NameNode sempat berada di "safe mode" (read-only)
+  hdfs dfsadmin -fs "$HDFS_URI" -safemode wait
   hdfs dfs -rm -r -f -skipTrash "$HDFS_URI/gdacs/raw" >/dev/null 2>&1 || true
   hdfs dfs -mkdir -p "$HDFS_URI/gdacs/raw" "$HDFS_URI/user/hive/warehouse"
   hdfs dfs -put -f "$RAW"/gdacs_*.json "$HDFS_URI/gdacs/raw/"

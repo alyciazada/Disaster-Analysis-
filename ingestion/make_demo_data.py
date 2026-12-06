@@ -116,7 +116,7 @@ def make_type(t, start, end, rng, next_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2016-01-01")
+    ap.add_argument("--start", default="2021-12-01")
     ap.add_argument("--end", default="2026-11-30")
     ap.add_argument("--out", default="data/raw_demo")
     ap.add_argument("--seed", type=int, default=42)

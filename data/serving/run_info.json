@@ -1,11 +1,11 @@
 {
-  "data_mode": "demo",
-  "n_events": 8745,
-  "hist_start": "2016-01-01",
+  "data_mode": "real",
+  "n_events": 63447,
+  "hist_start": "2021-12-01",
   "hist_end": "2026-11-30",
   "forecast_from": "2026-12",
   "forecast_to": "2027-05",
-  "generated_at": "2026-12-05T15:37:10+00:00",
+  "generated_at": "2026-12-06T04:47:51+00:00",
   "storage": "HDFS",
   "clustering": {
     "algorithm": "HDBSCAN (scikit-learn), metric haversine",
@@ -13,64 +13,64 @@
     "per_type": [
       {
         "event_type": "EQ",
-        "n": 4682,
+        "n": 29264,
         "min_cluster_size": 20,
-        "n_clusters": 8,
-        "noise_ratio": 0.07090986757795814,
-        "silhouette": 0.8686022653144582,
-        "fit_sample": 4682
+        "n_clusters": 163,
+        "noise_ratio": 0.3013942044833242,
+        "silhouette": 0.6105850886353049,
+        "fit_sample": 15000
       },
       {
         "event_type": "TC",
-        "n": 703,
+        "n": 478,
         "min_cluster_size": 20,
-        "n_clusters": 5,
-        "noise_ratio": 0.06827880512091039,
-        "silhouette": 0.8441169976242952,
-        "fit_sample": 703
+        "n_clusters": 7,
+        "noise_ratio": 0.28870292887029286,
+        "silhouette": 0.5941786003342207,
+        "fit_sample": 478
       },
       {
         "event_type": "FL",
-        "n": 1939,
+        "n": 3076,
         "min_cluster_size": 20,
-        "n_clusters": 5,
-        "noise_ratio": 0.08096957194430118,
-        "silhouette": 0.8034945348688585,
-        "fit_sample": 1939
+        "n_clusters": 31,
+        "noise_ratio": 0.2340702210663199,
+        "silhouette": 0.5782423982300349,
+        "fit_sample": 3076
       },
       {
         "event_type": "VO",
-        "n": 282,
-        "min_cluster_size": 20,
-        "n_clusters": 5,
-        "noise_ratio": 0.08156028368794327,
-        "silhouette": 0.8945600496279971,
-        "fit_sample": 282
+        "n": 116,
+        "min_cluster_size": 11,
+        "n_clusters": 4,
+        "noise_ratio": 0.1896551724137931,
+        "silhouette": 0.6555122266302145,
+        "fit_sample": 116
       },
       {
         "event_type": "DR",
-        "n": 179,
-        "min_cluster_size": 17,
-        "n_clusters": 4,
-        "noise_ratio": 0.0670391061452514,
-        "silhouette": 0.8133543444257635,
-        "fit_sample": 179
+        "n": 128,
+        "min_cluster_size": 12,
+        "n_clusters": 2,
+        "noise_ratio": 0.0625,
+        "silhouette": 0.5249045357393822,
+        "fit_sample": 128
       },
       {
         "event_type": "WF",
-        "n": 960,
+        "n": 30385,
         "min_cluster_size": 20,
-        "n_clusters": 5,
-        "noise_ratio": 0.078125,
-        "silhouette": 0.8378310579851426,
-        "fit_sample": 960
+        "n_clusters": 95,
+        "noise_ratio": 0.1948658877735725,
+        "silhouette": 0.3439180824379889,
+        "fit_sample": 15000
       }
     ]
   },
   "timings_sec": {
-    "clustering": 12.6,
-    "alert_model": 14.0,
-    "forecast": 46.8,
-    "total_analytics": 85.5
+    "clustering": 47.1,
+    "alert_model": 18.1,
+    "forecast": 84.4,
+    "total_analytics": 165.6
   }
 }

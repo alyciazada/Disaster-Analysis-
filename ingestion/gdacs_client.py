@@ -6,7 +6,7 @@ lalu menyimpan JSON mentah (GeoJSON) ke folder data/raw/.
 
 Cara pakai (cukup Python 3.8+, tanpa install library tambahan):
     python gdacs_client.py
-    python gdacs_client.py --start 2016-01-01 --end 2026-11-30 --types EQ TC FL VO DR WF
+    python gdacs_client.py --start 2021-12-01 --end 2026-11-30 --types EQ TC FL VO DR WF
 """
 import argparse
 import json
@@ -99,7 +99,7 @@ def fetch_type(event_type, start, end, out_dir: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2016-01-01")
+    ap.add_argument("--start", default="2021-12-01")
     ap.add_argument("--end", default="2026-11-30")   # bulan penuh terakhir sebelum forecast Des 2026
     ap.add_argument("--types", nargs="+", default=EVENT_TYPES)
     ap.add_argument("--out", default="data/raw")
