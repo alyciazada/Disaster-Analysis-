@@ -1,5 +1,7 @@
 # 🌏 Disaster Analytics
 
+localhost:8501 
+
 **Analisis Big Data untuk Pemantauan dan Pemetaan Bencana Global**, berbasis data
 [GDACS](https://www.gdacs.org) (Global Disaster Alert and Coordination System).
 
