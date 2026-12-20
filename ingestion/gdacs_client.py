@@ -52,10 +52,11 @@ def get_page(event_type, d_from, d_to, page, retries=4):
                 if not body:
                     return []
                 return json.loads(body).get("features", []) or []
-        except urllib.error.HTTPError as e:
-            if e.code in (204, 404):      # GDACS membalas 404 jika tidak ada data
+                except urllib.error.HTTPError as e:
+            if e.code in (204, 404):
                 return []
-            err = f"HTTP {e.code}"
+            detail = e.read().decode("utf-8", errors="replace")
+            err = f"HTTP {e.code}: {detail[:500]}"
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             err = repr(e)
         wait = 2 ** attempt
