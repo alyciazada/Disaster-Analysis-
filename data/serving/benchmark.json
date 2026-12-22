@@ -3,14 +3,14 @@
     {
       "engine": "Spark",
       "mode": "spark-local",
-      "seconds": 18.556,
-      "rows": 342
+      "seconds": 4.556,
+      "rows": 343
     },
     {
       "engine": "MapReduce",
       "mode": "hadoop-streaming",
-      "seconds": 25.233,
-      "rows": 342
+      "seconds": 9.127,
+      "rows": 343
     }
   ],
   "identical_output": true,

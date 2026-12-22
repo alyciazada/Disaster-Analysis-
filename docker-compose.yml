@@ -57,11 +57,9 @@ services:
     volumes:
       - ./data:/app/data
     ports:
-      - "8502:8501"
+      - "8501:8501"
     depends_on:
       - mongo
 
 volumes:
   mongo_data:
-    external: true
-    name: gdacs_mongo_data
