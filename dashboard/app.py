@@ -287,8 +287,7 @@ def sec_forecast():
         fig.update_layout(height=430, hovermode="x unified", yaxis_title="Kejadian per bulan")
         st.plotly_chart(fig, use_container_width=True, config=PLOT_CFG)
 
-    col_a, col_b = st.columns([3, 2])
-    with col_a, st.container(border=True):
+    with st.container(border=True):
         st.subheader("Tabel prediksi semua jenis")
         tb = pred.copy()
         tb["Bulan"] = tb["year_month"].map(T.bulan_label)
@@ -298,16 +297,6 @@ def sec_forecast():
         piv = piv[["Bulan"] + [t for t in T.TYPE_ORDER if t in piv.columns]]
         st.dataframe(piv, hide_index=True, use_container_width=True)
         st.caption("Format: prediksi (batas bawah–batas atas).")
-    with col_b, st.container(border=True):
-        st.subheader("Akurasi backtest")
-        mt = fm[["jenis", "mae", "rmse", "mae_naive", "skill_vs_naive"]].copy()
-        mt.columns = ["Jenis bencana", "MAE model", "RMSE model", "MAE naive musiman", "Skill vs naive"]
-        st.dataframe(mt.style.format({"MAE model": "{:.2f}", "RMSE model": "{:.2f}", "MAE naive musiman": "{:.2f}",
-                                      "Skill vs naive": "{:+.0%}"}, na_rep="-"),
-                     hide_index=True, use_container_width=True)
-        st.caption("Backtest = model dilatih tanpa 12 bulan terakhir lalu memprediksinya secara rekursif. "
-                   "Skill > 0 berarti model lebih baik dari baseline 'sama dengan bulan yang sama tahun lalu'.")
-
 
 def sec_model():
     am = D.get("alert_model", {})
