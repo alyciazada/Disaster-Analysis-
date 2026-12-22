@@ -1,26 +1,26 @@
 {
   "status": "ok",
   "model": "RandomForestClassifier (Spark MLlib, 100 trees, maxDepth 8, class weight)",
-  "n_train": 50949,
-  "n_test": 12498,
-  "accuracy": 0.9464714354296687,
-  "f1_weighted": 0.968238310867863,
+  "n_train": 50943,
+  "n_test": 12489,
+  "accuracy": 0.9570822323644808,
+  "f1_weighted": 0.9729327030576793,
   "class_counts": {
-    "Orange": 303,
-    "Green": 63046,
+    "Orange": 305,
+    "Green": 63029,
     "Red": 98
   },
-  "recall_Green": 0.9482494969818913,
-  "recall_Orange": 0.6923076923076923,
-  "recall_Red": 0.5238095238095238,
+  "recall_Green": 0.9591030087924498,
+  "recall_Orange": 0.7727272727272727,
+  "recall_Red": 0.46153846153846156,
   "feature_importance": {
-    "Jenis bencana": 0.20263291677712852,
-    "Posisi x": 0.1140130583262576,
-    "Posisi y": 0.09234113478116397,
-    "Posisi z": 0.13388791875778702,
-    "Bulan": 0.050369368795612955,
-    "Severity (log)": 0.31686808566083285,
+    "Jenis bencana": 0.1974174382948961,
+    "Posisi x": 0.11947426125547957,
+    "Posisi y": 0.11192102865569167,
+    "Posisi z": 0.14585213605822991,
+    "Bulan": 0.05874872402536447,
+    "Severity (log)": 0.2733245495184014,
     "Ada severity": 0.0,
-    "Durasi (log)": 0.08988751690121723
+    "Durasi (log)": 0.09326186219193683
   }
 }
